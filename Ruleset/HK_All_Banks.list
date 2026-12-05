@@ -1,6 +1,5 @@
-# NAME: HK_All_Banks_Complete
-# DESC: 香港持牌主流传统银行 + 全部8家数字/虚拟银行 + 常见风控与边缘依赖域名 (2026-12 校准)
-# FORMAT: 兼容 Loon / Surge / Shadowrocket (作为 Rule-Set 引用时无需策略后缀)
+# NAME: HK_All_Banks_And_CMB_Complete
+# DESC: 香港主流传统银行 + 全部8家数字/虚拟银行 + 招商银行系(含招银国际/招商永隆) + 常见风控与边缘依赖域名
 
 # ==================== 1. 汇丰与恒生系 (HSBC & Hang Seng) ====================
 DOMAIN-SUFFIX,hsbc.com.hk
@@ -83,7 +82,51 @@ DOMAIN-SUFFIX,tybhk.com.hk
 DOMAIN-SUFFIX,taisangbank.com.hk
 DOMAIN-SUFFIX,bodintl.com
 
-# ==================== 4. 全部 8 家香港持牌数字/虚拟银行 ====================
+# ==================== 4. 招商银行及关联业务 (CMB / CMBI) ====================
+# 招商银行主站、App、图片、短链与融资租赁
+DOMAIN-SUFFIX,cmbchina.biz
+DOMAIN-SUFFIX,cmbchina.cn
+DOMAIN-SUFFIX,cmbchina.com
+DOMAIN-SUFFIX,cmbi.com.hk
+DOMAIN-SUFFIX,cmbimg.cn
+DOMAIN-SUFFIX,cmbimg.com
+DOMAIN-SUFFIX,cmbt.cn
+DOMAIN-SUFFIX,cmbuat.com
+DOMAIN-SUFFIX,cmburl.cn
+DOMAIN-SUFFIX,cmb-leasing.com
+DOMAIN-SUFFIX,8008205555.cn
+DOMAIN-SUFFIX,8008205555.com
+
+# 招商基金、招商信诺及关联业务
+DOMAIN-SUFFIX,cmf.biz
+DOMAIN-SUFFIX,cmf.ltd
+DOMAIN-SUFFIX,cmfchina.com
+DOMAIN-SUFFIX,cmfunds.cn
+DOMAIN-SUFFIX,cignacmb-ipmi.com
+DOMAIN-SUFFIX,cignacmb.com
+DOMAIN-SUFFIX,cignacmbamc.com
+DOMAIN-SUFFIX,test-cignacmb.com
+DOMAIN-SUFFIX,bjsbnet.com
+DOMAIN-SUFFIX,bbf.org.cn
+
+# CMB.list 原文件中的文献/知网相关域名
+DOMAIN-SUFFIX,cnki.net
+DOMAIN-SUFFIX,cnkidoi.cn
+DOMAIN-SUFFIX,cnkidoi.com
+DOMAIN-SUFFIX,cnkidoi.net
+DOMAIN-SUFFIX,cnkidoi.org
+DOMAIN-SUFFIX,chndoi.cn
+DOMAIN-SUFFIX,chndoi.com
+DOMAIN-SUFFIX,chndoi.com.cn
+DOMAIN-SUFFIX,chndoi.net
+DOMAIN-SUFFIX,chndoi.org
+DOMAIN-SUFFIX,wuxizazhi.cn
+DOMAIN-SUFFIX,wuxizazhi.com
+DOMAIN-SUFFIX,wuxizazhi.com.cn
+DOMAIN-SUFFIX,wuxizazhi.net
+DOMAIN-SUFFIX,wuxizazhi.net.cn
+
+# ==================== 5. 全部 8 家香港持牌数字/虚拟银行 ====================
 # 1. 众安银行 (ZA Bank)
 DOMAIN-SUFFIX,za.group
 DOMAIN-SUFFIX,zainvest.group
@@ -112,15 +155,15 @@ DOMAIN-SUFFIX,antbank.hk
 DOMAIN-SUFFIX,elebank.com
 DOMAIN-SUFFIX,airstarbank.com
 
-# ==================== 5. 银行风控、设备指纹、WAF 与客服边缘依赖 ====================
-# LexisNexis ThreatMetrix 设备指纹与反欺诈 (汇丰/渣打/多家港银核心风控)
+# ==================== 6. 银行风控、设备指纹、WAF 与客服边缘依赖 ====================
+# LexisNexis ThreatMetrix 设备指纹与反欺诈
 DOMAIN-SUFFIX,online-metrix.net
-# 汇丰 AppDynamics 性能与异常监控
+# AppDynamics 性能与异常监控
 DOMAIN,mobile.eum-appdynamics.com
-# 银行在线客服系统 (LivePerson)
+# 在线客服系统 (LivePerson)
 DOMAIN-SUFFIX,liveperson.net
 DOMAIN-SUFFIX,lpsnmedia.net
-# Tealium 标签与会话管理 (汇丰/部分虚拟银行使用)
+# Tealium 标签与会话管理
 DOMAIN-SUFFIX,tealiumiq.com
 DOMAIN,tags.tiqcdn.com
 # 其他边缘遥测与路由节点
