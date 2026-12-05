@@ -1,171 +1,157 @@
-# NAME: HK_All_Banks_And_CMB_Complete
-# DESC: 香港主流传统银行 + 全部8家数字/虚拟银行 + 招商银行系(含招银国际/招商永隆) + 常见风控与边缘依赖域名
+# NAME: HK_All_Banks
+# DESC: 香港主流传统银行 + 全部8家虚拟银行 + 招商银行系(香港分行/招商永隆/招银国际) + 香港支付(PayMe/BoC Pay/AlipayHK/你好中国) + 银行 App 依赖的第三方与风控域名
+# SOURCE: 各银行 Android 安装包逐个提取硬编码域名 + 官网资源 + 证书透明度日志(crt.sh) + GitHub 规则集交叉比对，全部经 DNS 验证存活
 
-# ==================== 1. 汇丰与恒生系 (HSBC & Hang Seng) ====================
+# ==================== 1. 汇丰香港 & PayMe (HSBC HK) ====================
 DOMAIN-SUFFIX,hsbc.com.hk
 DOMAIN-SUFFIX,hsbc.com
-DOMAIN-SUFFIX,hangseng.com
-DOMAIN,cdnbc.wup.hsbc.com.hk
+DOMAIN-SUFFIX,hsbc.hk
+DOMAIN-SUFFIX,hsbc.com.mo
+DOMAIN-SUFFIX,hsbcnet.com
+DOMAIN-SUFFIX,hsbcprivatebank.com
+# 汇丰云平台(App 后端 / PayMe 后端 vam-hk、pm4c 均在此)
+DOMAIN-SUFFIX,vv1865.com
+# AWS WAF 风控 SDK(汇丰/恒生 App 共用)
 DOMAIN,hsbc.edge.sdk.awswaf.com
 DOMAIN,c-hsbc.lytics.io
+# PayMe 依赖
+DOMAIN,hsbcpayme.firebaseio.com
+DOMAIN,payme.notey.com
+DOMAIN,paymeapi.notey.com
 
-# ==================== 2. 渣打香港 (Standard Chartered HK) ====================
-DOMAIN-SUFFIX,standardchartered.com.hk
-DOMAIN-KEYWORD,standardchartered-hk
-DOMAIN,api.sc.com
-URL-REGEX,^https?://www\.sc\.com/hk/
+# ==================== 2. 恒生银行 (Hang Seng) ====================
+DOMAIN-SUFFIX,hangseng.com
+DOMAIN-SUFFIX,hangseng.com.hk
+DOMAIN-SUFFIX,hangseng.com.cn
 
-# ==================== 3. 中资及本地主流传统银行 ====================
-# 中银香港 (BOCHK)
+# ==================== 3. 中银香港 & BoC Pay (BOCHK) ====================
 DOMAIN-SUFFIX,bochk.com
+DOMAIN-SUFFIX,bochkonline.com
 DOMAIN-SUFFIX,bankofchina.com.hk
-DOMAIN-SUFFIX,bocpay.com.hk
 DOMAIN-SUFFIX,boci.com.hk
+DOMAIN-SUFFIX,boccc.com.hk
+DOMAIN,bochk-main-2020.firebaseio.com
+DOMAIN,bochk01.etnet.com.hk
+DOMAIN,saaszhhk.yundzh.com
+DOMAIN,mbaapp.ftcwifi.com
 
-# 东亚银行 (BEA)
-DOMAIN-SUFFIX,hkbea.com
+# ==================== 4. 招商银行香港分行 & 招商银行系 (CMB) ====================
+DOMAIN-SUFFIX,hk.cmbchina.com
+DOMAIN,lf12-32-gateway.paas.cmbchina.com
+DOMAIN,log.cmbchina.com
+DOMAIN-SUFFIX,cmbchina.com
+DOMAIN-SUFFIX,cmbchina.cn
+DOMAIN-SUFFIX,cmbchina.biz
+DOMAIN-SUFFIX,cmbimg.com
+DOMAIN-SUFFIX,cmbimg.cn
+DOMAIN-SUFFIX,cmburl.cn
+DOMAIN-SUFFIX,cmbt.cn
+DOMAIN-SUFFIX,8008205555.com
+# 招银国际
+DOMAIN-SUFFIX,cmbi.com.hk
 
-# 星展香港 (DBS HK)
-DOMAIN-SUFFIX,dbs.com.hk
-
-# 花旗香港 (Citibank HK)
-DOMAIN-SUFFIX,citi.com.hk
-DOMAIN-SUFFIX,citibank.com.hk
-
-# 建银亚洲 (CCB Asia)
-DOMAIN-SUFFIX,ccb.com.hk
-DOMAIN,asia.ccb.com
-
-# 工银亚洲 (ICBC Asia)
-DOMAIN-SUFFIX,icbcasia.com
-
-# 交银香港 (BOCOM HK)
-DOMAIN-SUFFIX,bankcomm.com.hk
-DOMAIN,www.hk.bankcomm.com
-
-# 招商永隆银行 (CMB Wing Lung)
+# ==================== 5. 招商永隆银行 (CMB Wing Lung) ====================
 DOMAIN-SUFFIX,cmbwinglungbank.com
 DOMAIN-SUFFIX,winglungbank.com
+DOMAIN-SUFFIX,cmbwinglungsec.com
+DOMAIN,shield.megahubhk.com
 
-# 中信银行(国际) (CNCBI)
-DOMAIN-SUFFIX,cncbinternational.com
-
-# 大新银行 (Dah Sing)
-DOMAIN-SUFFIX,dahsing.com
-DOMAIN-SUFFIX,dahsing.com.hk
-
-# 南洋商业银行 (NCB)
-DOMAIN-SUFFIX,ncb.com.hk
-
-# 集友银行 (Chiyu)
-DOMAIN-SUFFIX,chiyubank.com
-
-# 创兴银行 (Chong Hing)
-DOMAIN-SUFFIX,chbank.com
-
-# 富邦银行(香港) (Fubon HK)
-DOMAIN-SUFFIX,fubonbank.com.hk
-DOMAIN-SUFFIX,fubon.com
-
-# 华侨银行(香港) (OCBC HK)
-DOMAIN-SUFFIX,ocbc.com.hk
-DOMAIN-SUFFIX,ocbcwhhk.com
-
-# 上海商业银行 (Shanghai Commercial Bank)
-DOMAIN-SUFFIX,shacombank.com.hk
-
-# 大众银行(香港) (Public Bank HK)
-DOMAIN-SUFFIX,publicbank.com.hk
-
-# 大有银行 / 大生银行 / 东莞银行国际
-DOMAIN-SUFFIX,tybhk.com.hk
-DOMAIN-SUFFIX,taisangbank.com.hk
-DOMAIN-SUFFIX,bodintl.com
-
-# ==================== 4. 招商银行及关联业务 (CMB / CMBI) ====================
-# 招商银行主站、App、图片、短链与融资租赁
-DOMAIN-SUFFIX,cmbchina.biz
-DOMAIN-SUFFIX,cmbchina.cn
-DOMAIN-SUFFIX,cmbchina.com
-DOMAIN-SUFFIX,cmbi.com.hk
-DOMAIN-SUFFIX,cmbimg.cn
-DOMAIN-SUFFIX,cmbimg.com
-DOMAIN-SUFFIX,cmbt.cn
-DOMAIN-SUFFIX,cmbuat.com
-DOMAIN-SUFFIX,cmburl.cn
-DOMAIN-SUFFIX,cmb-leasing.com
-DOMAIN-SUFFIX,8008205555.cn
-DOMAIN-SUFFIX,8008205555.com
-
-# 招商基金、招商信诺及关联业务
-DOMAIN-SUFFIX,cmf.biz
-DOMAIN-SUFFIX,cmf.ltd
-DOMAIN-SUFFIX,cmfchina.com
-DOMAIN-SUFFIX,cmfunds.cn
-DOMAIN-SUFFIX,cignacmb-ipmi.com
-DOMAIN-SUFFIX,cignacmb.com
-DOMAIN-SUFFIX,cignacmbamc.com
-DOMAIN-SUFFIX,test-cignacmb.com
-DOMAIN-SUFFIX,bjsbnet.com
-DOMAIN-SUFFIX,bbf.org.cn
-
-# CMB.list 原文件中的文献/知网相关域名
-DOMAIN-SUFFIX,cnki.net
-DOMAIN-SUFFIX,cnkidoi.cn
-DOMAIN-SUFFIX,cnkidoi.com
-DOMAIN-SUFFIX,cnkidoi.net
-DOMAIN-SUFFIX,cnkidoi.org
-DOMAIN-SUFFIX,chndoi.cn
-DOMAIN-SUFFIX,chndoi.com
-DOMAIN-SUFFIX,chndoi.com.cn
-DOMAIN-SUFFIX,chndoi.net
-DOMAIN-SUFFIX,chndoi.org
-DOMAIN-SUFFIX,wuxizazhi.cn
-DOMAIN-SUFFIX,wuxizazhi.com
-DOMAIN-SUFFIX,wuxizazhi.com.cn
-DOMAIN-SUFFIX,wuxizazhi.net
-DOMAIN-SUFFIX,wuxizazhi.net.cn
-
-# ==================== 5. 全部 8 家香港持牌数字/虚拟银行 ====================
-# 1. 众安银行 (ZA Bank)
-DOMAIN-SUFFIX,za.group
-DOMAIN-SUFFIX,zainvest.group
-DOMAIN-SUFFIX,zajourney.com
-
-# 2. 理慧银行 (Livi Bank)
-DOMAIN-SUFFIX,livibank.com
-
-# 3. Mox Bank
+# ==================== 6. Mox Bank ====================
 DOMAIN-SUFFIX,mox.com
+# App API 网关(auth / gql.api.dmz.prod-mox.com)
+DOMAIN-SUFFIX,prod-mox.com
+DOMAIN,mox.go.link
+DOMAIN,moxbank.onelink.me
 
-# 4. 汇立银行 (WeLab Bank)
-DOMAIN-SUFFIX,welab.bank
+# ==================== 7. 众安银行 (ZA Bank) ====================
+DOMAIN-SUFFIX,za.group
+DOMAIN-SUFFIX,zabank.com
+DOMAIN-SUFFIX,zaticdn.com
+DOMAIN-SUFFIX,zaintl.com
+DOMAIN-SUFFIX,zatech.com
+DOMAIN-SUFFIX,zajourney.com
+DOMAIN-SUFFIX,zafinsvc.com
+DOMAIN-SUFFIX,zainvest.group
+DOMAIN,za.onelink.me
+DOMAIN,zabank-86f50.firebaseio.com
 
-# 5. 富融银行 (Fusion Bank)
-DOMAIN-SUFFIX,fusionbank.com
+# ==================== 8. AlipayHK ====================
+DOMAIN-SUFFIX,alipayhk.com
+DOMAIN-SUFFIX,alipay.hk
+DOMAIN-SUFFIX,alipayhk.co
+DOMAIN-SUFFIX,alipayplus.com
+DOMAIN,mgw.mpaas.cn-hongkong.aliyuncs.com
+DOMAIN,alipayhk2017.firebaseio.com
+# 与支付宝共用的基础设施(AlipayHK / 蚂蚁银行 App 大量调用)
+DOMAIN-SUFFIX,alipay.com
+DOMAIN-SUFFIX,alipayobjects.com
 
-# 6. 平安数字银行 / 前平安壹账通 (Ping An Digital Bank / PAObank)
-DOMAIN-SUFFIX,paob.com.hk
-DOMAIN-SUFFIX,pingandigital.com.hk
-
-# 7. 蚂蚁银行(香港) (Ant Bank HK)
+# ==================== 9. 蚂蚁银行(香港) (Ant Bank HK) ====================
 DOMAIN-SUFFIX,antbank.hk
+DOMAIN,antbank-cdn.marmot-cloud.com
+DOMAIN,hk-mcube.mpaascloud.com
 
-# 8. 大象银行 / 前天星银行 (ELE Bank / Airstar Bank)
+# ==================== 10. 大象银行 / 象象银行 / 前天星银行 (ELE Bank / Airstar Bank) ====================
 DOMAIN-SUFFIX,elebank.com
 DOMAIN-SUFFIX,airstarbank.com
+DOMAIN,airstar-74e57-default-rtdb.firebaseio.com
 
-# ==================== 6. 银行风控、设备指纹、WAF 与客服边缘依赖 ====================
-# LexisNexis ThreatMetrix 设备指纹与反欺诈
+# ==================== 11. 你好中国 / 银联国际 (Nihao China / UnionPay) ====================
+DOMAIN-SUFFIX,unionpayintl.com
+DOMAIN-SUFFIX,unionpayintl.cn
+DOMAIN-SUFFIX,unionpay.com
+DOMAIN-SUFFIX,unionpay.net
+DOMAIN-SUFFIX,unionpaysecure.com
+DOMAIN-SUFFIX,cup.com.cn
+DOMAIN-SUFFIX,95516.com
+DOMAIN-SUFFIX,95516.net
+DOMAIN-SUFFIX,chinaunionpay.com
+DOMAIN-SUFFIX,cup62.cn
+
+# ==================== 12. 其他虚拟银行 (Virtual Banks) ====================
+DOMAIN-SUFFIX,welab.bank
+DOMAIN-SUFFIX,welabbank.com
+DOMAIN-SUFFIX,fusionbank.com
+DOMAIN-SUFFIX,paob.com.hk
+DOMAIN-SUFFIX,livibank.com
+DOMAIN,livibank.queue-it.net
+
+# ==================== 13. 其他传统银行 (Other Banks) ====================
+DOMAIN-SUFFIX,hkbea.com
+DOMAIN-SUFFIX,sc.com
+DOMAIN-SUFFIX,standardchartered.com.hk
+DOMAIN-SUFFIX,standardchartered.com
+DOMAIN-SUFFIX,citibank.com.hk
+DOMAIN-SUFFIX,citi.com.hk
+DOMAIN-SUFFIX,dbs.com.hk
+DOMAIN-SUFFIX,icbcasia.com
+DOMAIN-SUFFIX,asia.ccb.com
+DOMAIN-SUFFIX,ocbc.com.hk
+DOMAIN-SUFFIX,ocbcwhhk.com
+DOMAIN-SUFFIX,dahsing.com
+DOMAIN-SUFFIX,dahsing.com.hk
+DOMAIN-SUFFIX,cncbinternational.com
+DOMAIN-SUFFIX,ncb.com.hk
+DOMAIN-SUFFIX,chiyubank.com
+DOMAIN-SUFFIX,chbank.com
+DOMAIN-SUFFIX,fubonbank.com.hk
+DOMAIN-SUFFIX,shacombank.com.hk
+DOMAIN-SUFFIX,publicbank.com.hk
+DOMAIN-SUFFIX,bankcomm.com.hk
+DOMAIN-SUFFIX,tybhk.com.hk
+DOMAIN-SUFFIX,bodintl.com
+
+# ==================== 14. 银行风控、监控、客服等第三方依赖 ====================
+# ThreatMetrix 设备指纹 / 反欺诈
 DOMAIN-SUFFIX,online-metrix.net
-# AppDynamics 性能与异常监控
+# AppDynamics 性能监控(汇丰/恒生/PayMe)
 DOMAIN,mobile.eum-appdynamics.com
-# 在线客服系统 (LivePerson)
+DOMAIN,col.eum-appdynamics.com
+# Tealium 标签管理(汇丰/恒生/PayMe)
+DOMAIN,tags.tiqcdn.com
+DOMAIN,collect.tealiumiq.com
+# LivePerson 在线客服(汇丰)
 DOMAIN-SUFFIX,liveperson.net
 DOMAIN-SUFFIX,lpsnmedia.net
-# Tealium 标签与会话管理
-DOMAIN-SUFFIX,tealiumiq.com
-DOMAIN,tags.tiqcdn.com
-# 其他边缘遥测与路由节点
-DOMAIN-SUFFIX,cloud1.vv1865.com
-DOMAIN,log-58144bf0.we-stats.com
+# Zimperium 移动端安全检测(恒生/PayMe)
+DOMAIN,cdn.zimperium.com
