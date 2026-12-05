@@ -1,0 +1,128 @@
+# NAME: HK_All_Banks_Complete
+# DESC: 香港持牌主流传统银行 + 全部8家数字/虚拟银行 + 常见风控与边缘依赖域名 (2026-12 校准)
+# FORMAT: 兼容 Loon / Surge / Shadowrocket (作为 Rule-Set 引用时无需策略后缀)
+
+# ==================== 1. 汇丰与恒生系 (HSBC & Hang Seng) ====================
+DOMAIN-SUFFIX,hsbc.com.hk
+DOMAIN-SUFFIX,hsbc.com
+DOMAIN-SUFFIX,hangseng.com
+DOMAIN,cdnbc.wup.hsbc.com.hk
+DOMAIN,hsbc.edge.sdk.awswaf.com
+DOMAIN,c-hsbc.lytics.io
+
+# ==================== 2. 渣打香港 (Standard Chartered HK) ====================
+DOMAIN-SUFFIX,standardchartered.com.hk
+DOMAIN-KEYWORD,standardchartered-hk
+DOMAIN,api.sc.com
+URL-REGEX,^https?://www\.sc\.com/hk/
+
+# ==================== 3. 中资及本地主流传统银行 ====================
+# 中银香港 (BOCHK)
+DOMAIN-SUFFIX,bochk.com
+DOMAIN-SUFFIX,bankofchina.com.hk
+DOMAIN-SUFFIX,bocpay.com.hk
+DOMAIN-SUFFIX,boci.com.hk
+
+# 东亚银行 (BEA)
+DOMAIN-SUFFIX,hkbea.com
+
+# 星展香港 (DBS HK)
+DOMAIN-SUFFIX,dbs.com.hk
+
+# 花旗香港 (Citibank HK)
+DOMAIN-SUFFIX,citi.com.hk
+DOMAIN-SUFFIX,citibank.com.hk
+
+# 建银亚洲 (CCB Asia)
+DOMAIN-SUFFIX,ccb.com.hk
+DOMAIN,asia.ccb.com
+
+# 工银亚洲 (ICBC Asia)
+DOMAIN-SUFFIX,icbcasia.com
+
+# 交银香港 (BOCOM HK)
+DOMAIN-SUFFIX,bankcomm.com.hk
+DOMAIN,www.hk.bankcomm.com
+
+# 招商永隆银行 (CMB Wing Lung)
+DOMAIN-SUFFIX,cmbwinglungbank.com
+DOMAIN-SUFFIX,winglungbank.com
+
+# 中信银行(国际) (CNCBI)
+DOMAIN-SUFFIX,cncbinternational.com
+
+# 大新银行 (Dah Sing)
+DOMAIN-SUFFIX,dahsing.com
+DOMAIN-SUFFIX,dahsing.com.hk
+
+# 南洋商业银行 (NCB)
+DOMAIN-SUFFIX,ncb.com.hk
+
+# 集友银行 (Chiyu)
+DOMAIN-SUFFIX,chiyubank.com
+
+# 创兴银行 (Chong Hing)
+DOMAIN-SUFFIX,chbank.com
+
+# 富邦银行(香港) (Fubon HK)
+DOMAIN-SUFFIX,fubonbank.com.hk
+DOMAIN-SUFFIX,fubon.com
+
+# 华侨银行(香港) (OCBC HK)
+DOMAIN-SUFFIX,ocbc.com.hk
+DOMAIN-SUFFIX,ocbcwhhk.com
+
+# 上海商业银行 (Shanghai Commercial Bank)
+DOMAIN-SUFFIX,shacombank.com.hk
+
+# 大众银行(香港) (Public Bank HK)
+DOMAIN-SUFFIX,publicbank.com.hk
+
+# 大有银行 / 大生银行 / 东莞银行国际
+DOMAIN-SUFFIX,tybhk.com.hk
+DOMAIN-SUFFIX,taisangbank.com.hk
+DOMAIN-SUFFIX,bodintl.com
+
+# ==================== 4. 全部 8 家香港持牌数字/虚拟银行 ====================
+# 1. 众安银行 (ZA Bank)
+DOMAIN-SUFFIX,za.group
+DOMAIN-SUFFIX,zainvest.group
+DOMAIN-SUFFIX,zajourney.com
+
+# 2. 理慧银行 (Livi Bank)
+DOMAIN-SUFFIX,livibank.com
+
+# 3. Mox Bank
+DOMAIN-SUFFIX,mox.com
+
+# 4. 汇立银行 (WeLab Bank)
+DOMAIN-SUFFIX,welab.bank
+
+# 5. 富融银行 (Fusion Bank)
+DOMAIN-SUFFIX,fusionbank.com
+
+# 6. 平安数字银行 / 前平安壹账通 (Ping An Digital Bank / PAObank)
+DOMAIN-SUFFIX,paob.com.hk
+DOMAIN-SUFFIX,pingandigital.com.hk
+
+# 7. 蚂蚁银行(香港) (Ant Bank HK)
+DOMAIN-SUFFIX,antbank.hk
+
+# 8. 大象银行 / 前天星银行 (ELE Bank / Airstar Bank)
+DOMAIN-SUFFIX,elebank.com
+DOMAIN-SUFFIX,airstarbank.com
+
+# ==================== 5. 银行风控、设备指纹、WAF 与客服边缘依赖 ====================
+# LexisNexis ThreatMetrix 设备指纹与反欺诈 (汇丰/渣打/多家港银核心风控)
+DOMAIN-SUFFIX,online-metrix.net
+# 汇丰 AppDynamics 性能与异常监控
+DOMAIN,mobile.eum-appdynamics.com
+# 银行在线客服系统 (LivePerson)
+DOMAIN-SUFFIX,liveperson.net
+DOMAIN-SUFFIX,lpsnmedia.net
+# Tealium 标签与会话管理 (汇丰/部分虚拟银行使用)
+DOMAIN-SUFFIX,tealiumiq.com
+DOMAIN,tags.tiqcdn.com
+# 其他边缘遥测与路由节点
+DOMAIN-SUFFIX,cloud1.vv1865.com
+DOMAIN,log-58144bf0.we-stats.com
